@@ -33,10 +33,10 @@ body {
   font-family: var(--tiki-font);
   color: #e8eaf0;
   background:
-    radial-gradient(900px 600px at 12% 8%, rgba(200, 16, 46, 0.12), transparent 55%),
-    radial-gradient(800px 600px at 88% 12%, rgba(201, 168, 76, 0.12), transparent 55%),
-    radial-gradient(900px 700px at 50% 100%, rgba(45, 139, 78, 0.12), transparent 60%),
-    linear-gradient(180deg, var(--dark), var(--light) 60%, var(--dark));
+    radial-gradient(900px 600px at 12% 8%, rgba(200, 16, 46, 0.10), transparent 55%),
+    radial-gradient(800px 600px at 88% 12%, rgba(201, 168, 76, 0.10), transparent 55%),
+    radial-gradient(900px 700px at 50% 100%, rgba(45, 139, 78, 0.10), transparent 60%),
+    linear-gradient(180deg, #11131f, #161826 60%, #11131f);
   background-attachment: fixed;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -183,11 +183,23 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .hero { position: relative; overflow: hidden; padding: 70px 0 90px; }
 .hero__bg {
   position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(125deg,
+    #1b2a4a, #2d3a63, #3a4a7a, #2d5f6e, #285c4e, #2d3a63, #1b2a4a);
+  background-size: 400% 400%;
+  animation: heroCalmShift 22s ease-in-out infinite;
+}
+.hero__bg::after {
+  content: "";
+  position: absolute; inset: 0;
   background:
-    radial-gradient(620px 520px at 82% 18%, rgba(200, 16, 46, 0.22), transparent 60%),
-    radial-gradient(560px 480px at 8% 88%, rgba(201, 168, 76, 0.20), transparent 60%),
-    radial-gradient(620px 520px at 50% 50%, rgba(45, 139, 78, 0.14), transparent 65%),
-    linear-gradient(180deg, var(--dark), var(--light) 70%, var(--dark));
+    radial-gradient(560px 480px at 82% 18%, rgba(200, 16, 46, 0.18), transparent 60%),
+    radial-gradient(520px 460px at 8% 88%, rgba(201, 168, 76, 0.16), transparent 60%),
+    radial-gradient(620px 520px at 50% 50%, rgba(45, 139, 78, 0.14), transparent 65%);
+}
+@keyframes heroCalmShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 .hero__inner {
   position: relative; z-index: 1;
